@@ -17,11 +17,14 @@ export function makeLoginUrl() {
     state: state,
   });
 
+
   return `http://localhost:8080/realms/fullcycle-realm/protocol/openid-connect/auth?${loginUrlParams.toString()}`;
 }
 
 export function login(accessToken: string, idToken: string, state: string) {
   const stateCookie = Cookies.get("state");
+
+  // no makelogin foi estabelecido o cookie de state
   if (stateCookie !== state) {
     throw new Error("Invalid state");
   }

@@ -1,8 +1,7 @@
-version: '3'
-
 services:
 
   keycloak:
+    container_name: keycloak_app
     image: quay.io/keycloak/keycloak:21.1
     command: start-dev
     ports:
@@ -17,9 +16,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
-  
+    networks:
+      - keycloak-network
+
   db:
-    image: mysql:8.0.30-debian
+    image: mysql:8.0.30
     volumes:
       - ./.docker/dbdata:/var/lib/mysql
     environment:
@@ -32,3 +33,10 @@ services:
       interval: 5s
       timeout: 10s
       retries: 3
+    networks:
+      - keycloak-network
+
+networks:
+  keycloak-network:
+    name: keycloak-network
+    driver: bridge

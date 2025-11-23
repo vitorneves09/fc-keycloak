@@ -1,5 +1,5 @@
 const url =
-  "http://host.docker.internal:3000/callback?session_state=3e3447bc-55c8-4283-97d1-fdd2da0f5cd7&code=9ea4cd51-b214-4a1a-a52f-0e9e5ad21c39.3e3447bc-55c8-4283-97d1-fdd2da0f5cd7.34b28fed-8773-41a4-bfde-bf98c8950b26";
+  "http://localhost:3000/callback?state=vzVavj3jK0KDsOB6iH98ZQ%3D%3D&session_state=7e29d31b-51a7-4c94-8dec-66f6db9315be&code=770b532a-4b14-4b5f-b209-86aa392e9fe4.7e29d31b-51a7-4c94-8dec-66f6db9315be.0d0c4ffc-2483-4e70-ab1b-5468b3577c63";
 
 const request1 = fetch(url);
 const request2 = fetch(url);

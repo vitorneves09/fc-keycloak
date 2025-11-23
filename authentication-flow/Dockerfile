@@ -1,6 +1,8 @@
-FROM node:18-slim
+FROM node:19-slim
 
 WORKDIR /home/node/app
+
+RUN npm install -g ts-node typescript
 
 USER node
 
